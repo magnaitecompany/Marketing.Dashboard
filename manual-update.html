@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Data Entry - Magnaite Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #252528;
+            color: #FFFFFF;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #2B2B2E;
+            border: 1px solid #404044;
+            border-radius: 8px;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #7B5CE5;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #CCCCCC;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #7B5CE5;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #1F1F22;
+            border: 1px solid #404044;
+            border-radius: 6px;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #7B5CE5;
+            box-shadow: 0 0 0 3px rgba(123, 92, 229, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit {
+            background: #7B5CE5;
+            color: #FFFFFF;
+        }
+
+        .btn-submit:hover {
+            background: #6A4DB8;
+            box-shadow: 0 0 20px rgba(123, 92, 229, 0.3);
+        }
+
+        .btn-cancel {
+            background: #404044;
+            color: #FFFFFF;
+        }
+
+        .btn-cancel:hover {
+            background: #4A4A50;
+        }
+
+        .success {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid #4CAF50;
+            color: #4CAF50;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            display: none;
+        }
+
+        .success.show {
+            display: block;
+        }
+
+        .error {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid #F44336;
+            color: #F44336;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .info {
+            background: rgba(123, 92, 229, 0.1);
+            border: 1px solid #7B5CE5;
+            color: #7B5CE5;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Update Platform Metrics</h1>
+        <p class="subtitle">For TikTok, Snapchat, Pinterest, and other manual updates</p>
+
+        <div class="success" id="successMsg">
+            ✅ Data updated successfully! Dashboard will refresh in 30 seconds.
+        </div>
+
+        <div class="error" id="errorMsg"></div>
+
+        <form id="dataForm">
+            <div class="form-group">
+                <label for="platform">Platform</label>
+                <select id="platform" required>
+                    <option value="">-- Select Platform --</option>
+                    <option value="tiktok">TikTok</option>
+                    <option value="snapchat">Snapchat</option>
+                    <option value="pinterest">Pinterest</option>
+                    <option value="other">Other Platform</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="followers">Followers / Subscribers</label>
+                    <input type="number" id="followers" placeholder="e.g., 3000" required>
+                    <div class="info">Current count of followers/subscribers</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="engagement">Total Engagements (This Month)</label>
+                    <input type="number" id="engagement" placeholder="e.g., 1500" required>
+                    <div class="info">Likes + comments + shares</div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="views">Views / Impressions (This Month)</label>
+                    <input type="number" id="views" placeholder="e.g., 50000" required>
+                    <div class="info">Total views or content impressions</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="clicks">Clicks to Website</label>
+                    <input type="number" id="clicks" placeholder="e.g., 250" required>
+                    <div class="info">Clicks from platform to your site</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Notes (Optional)</label>
+                <input type="text" id="notes" placeholder="e.g., Post viral, campaign launch, etc.">
+                <div class="info">Add context about this update</div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-cancel" onclick="resetForm()">Clear</button>
+                <button type="submit" class="btn-submit">Update Dashboard</button>
+            </div>
+        </form>
+
+        <hr style="margin: 40px 0; border: none; border-top: 1px solid #404044;">
+
+        <h3 style="color: #7B5CE5; margin-bottom: 16px;">📋 Recent Updates</h3>
+        <div id="recentUpdates" style="background: #1F1F22; padding: 16px; border-radius: 6px; min-height: 100px; font-size: 13px; color: #CCCCCC;">
+            <p>No updates yet. Your entries will appear here.</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('dataForm');
+        const successMsg = document.getElementById('successMsg');
+        const errorMsg = document.getElementById('errorMsg');
+        const recentUpdates = document.getElementById('recentUpdates');
+
+        const API_URL = 'http://localhost:3000/api';
+
+        // Load recent updates on page load
+        loadRecentUpdates();
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const platform = document.getElementById('platform').value;
+            const followers = parseInt(document.getElementById('followers').value);
+            const engagement = parseInt(document.getElementById('engagement').value);
+            const views = parseInt(document.getElementById('views').value);
+            const clicks = parseInt(document.getElementById('clicks').value);
+            const notes = document.getElementById('notes').value;
+
+            if (!platform || !followers || !engagement || !views || !clicks) {
+                showError('Please fill in all required fields');
+                return;
+            }
+
+            try {
+                // Create update object
+                const update = {
+                    platform: getPlatformName(platform),
+                    followers,
+                    engagement,
+                    views,
+                    clicks,
+                    notes,
+                    timestamp: new Date().toISOString()
+                };
+
+                // Save to local storage (or send to backend)
+                let updates = JSON.parse(localStorage.getItem('manualUpdates') || '[]');
+                updates.unshift(update);
+                localStorage.setItem('manualUpdates', JSON.stringify(updates.slice(0, 10))); // Keep last 10
+
+                // Show success
+                showSuccess('Data updated successfully! Refreshing dashboard...');
+                resetForm();
+                loadRecentUpdates();
+
+                // Refresh dashboard data
+                setTimeout(() => {
+                    fetch(`${API_URL}/update`, { method: 'POST' })
+                        .catch(err => console.log('Local update saved (no backend connection)'));
+                    window.location.href = '/dashboard.html';
+                }, 2000);
+
+            } catch (error) {
+                showError('Error saving data: ' + error.message);
+            }
+        });
+
+        function showSuccess(message) {
+            successMsg.textContent = '✅ ' + message;
+            successMsg.classList.add('show');
+            errorMsg.classList.remove('show');
+        }
+
+        function showError(message) {
+            errorMsg.textContent = '❌ ' + message;
+            errorMsg.classList.add('show');
+            successMsg.classList.remove('show');
+        }
+
+        function resetForm() {
+            form.reset();
+            errorMsg.classList.remove('show');
+            successMsg.classList.remove('show');
+        }
+
+        function getPlatformName(platform) {
+            const names = {
+                tiktok: 'TikTok',
+                snapchat: 'Snapchat',
+                pinterest: 'Pinterest',
+                other: 'Other Platform'
+            };
+            return names[platform] || 'Unknown';
+        }
+
+        function loadRecentUpdates() {
+            const updates = JSON.parse(localStorage.getItem('manualUpdates') || '[]');
+
+            if (updates.length === 0) {
+                recentUpdates.innerHTML = '<p>No updates yet. Your entries will appear here.</p>';
+                return;
+            }
+
+            let html = '';
+            updates.forEach((update, index) => {
+                const date = new Date(update.timestamp).toLocaleString();
+                html += `
+                    <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #404044;">
+                        <strong style="color: #7B5CE5;">${update.platform}</strong> - ${date}
+                        <br>
+                        👥 ${update.followers.toLocaleString()} followers | 
+                        💬 ${update.engagement.toLocaleString()} engagements | 
+                        👁️ ${update.views.toLocaleString()} views | 
+                        🔗 ${update.clicks} clicks
+                        ${update.notes ? `<br><em>📝 ${update.notes}</em>` : ''}
+                    </div>
+                `;
+            });
+
+            recentUpdates.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
