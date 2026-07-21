@@ -357,6 +357,16 @@ app.get('/api/health', (req, res) => {
 // Serve dashboard HTML
 app.use(express.static(__dirname));
 
+// Serve dashboard at root
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'dashboard.html'));
+});
+
+// Redirect /dashboard to root
+app.get('/dashboard.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'dashboard.html'));
+});
+
 // Start server
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
